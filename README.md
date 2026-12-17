@@ -85,3 +85,4 @@ Cada pasta tem um `.env.example` comentado. As principais:
 ## Contribuindo
 
 Veja `CONTRIBUTING.md`. Licença em `LICENSE`.
+# Otica_Support_Mono_Repo
