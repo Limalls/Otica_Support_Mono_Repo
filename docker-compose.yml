@@ -1,0 +1,41 @@
+# Sobe o banco (PostgreSQL) e a API. A loja e o painel rodam com npm (veja o README).
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: otica_support_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: otica_support
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d otica_support"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: otica_support_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/otica_support
+      CORS_ORIGINS: http://localhost:5173,http://localhost:5174
+      # Estes valores podem ser trocados num arquivo .env na raiz (veja .env.example).
+      SECRET_KEY: ${SECRET_KEY:-chave-de-desenvolvimento-troque-em-producao}
+      DONO_EMAIL: ${DONO_EMAIL:-dono@otica.com}
+      DONO_SENHA: ${DONO_SENHA:-otica12345}
+      SEED_EXEMPLOS: ${SEED_EXEMPLOS:-true}
+
+volumes:
+  pgdata:

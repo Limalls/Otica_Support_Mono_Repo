@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-areia: #efe8da;
+  --color-areia-escura: #e2d8c4;
+  --color-osso: #f9f6ef;
+  --color-carvao: #1d1a16;
+  --color-carvao-suave: #5b564d;
+  --color-oliva: #343b1c;
+  --color-ambar: #d58a12;
+  --color-ambar-claro: #e8a63a;
+  --color-perigo: #9b2c1d;
+  --color-ok: #2f5d2a;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-areia font-sans text-carvao antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ambar);
+    outline-offset: 2px;
+  }
+}

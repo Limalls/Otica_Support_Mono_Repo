@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/figtree";
+@import "react-day-picker/style.css";
+
+@theme {
+  /* Carbon Black: cinza neutro (fundos escuros e textos) */
+  --color-carbon-black-50: #f3f2f2;
+  --color-carbon-black-100: #e6e5e5;
+  --color-carbon-black-200: #cdcbcb;
+  --color-carbon-black-300: #b4b1b1;
+  --color-carbon-black-400: #9b9797;
+  --color-carbon-black-500: #827d7d;
+  --color-carbon-black-600: #686464;
+  --color-carbon-black-700: #4e4b4b;
+  --color-carbon-black-800: #343232;
+  --color-carbon-black-900: #1a1919;
+  --color-carbon-black-950: #121111;
+
+  /* Pale Slate: cinza arroxeado (textos secundários e detalhes) */
+  --color-pale-slate-50: #f2f1f4;
+  --color-pale-slate-100: #e6e2e9;
+  --color-pale-slate-200: #ccc5d3;
+  --color-pale-slate-300: #b3a9bc;
+  --color-pale-slate-400: #9a8ca6;
+  --color-pale-slate-500: #816f90;
+  --color-pale-slate-600: #675973;
+  --color-pale-slate-700: #4d4356;
+  --color-pale-slate-800: #332c3a;
+  --color-pale-slate-900: #1a161d;
+  --color-pale-slate-950: #121014;
+
+  /* Ghost White: azul */
+  --color-ghost-white-50: #e5e5ff;
+  --color-ghost-white-100: #ccccff;
+  --color-ghost-white-200: #9999ff;
+  --color-ghost-white-300: #6666ff;
+  --color-ghost-white-400: #3333ff;
+  --color-ghost-white-500: #0000ff;
+  --color-ghost-white-600: #0000cc;
+  --color-ghost-white-700: #000099;
+  --color-ghost-white-800: #000066;
+  --color-ghost-white-900: #000033;
+  --color-ghost-white-950: #000024;
+
+  /* Golden Pollen: amarelo (cor de destaque) */
+  --color-golden-pollen-50: #fff7e5;
+  --color-golden-pollen-100: #fff0cc;
+  --color-golden-pollen-200: #ffe099;
+  --color-golden-pollen-300: #ffd166;
+  --color-golden-pollen-400: #ffc233;
+  --color-golden-pollen-500: #ffb300;
+  --color-golden-pollen-600: #cc8f00;
+  --color-golden-pollen-700: #996b00;
+  --color-golden-pollen-800: #664700;
+  --color-golden-pollen-900: #332400;
+  --color-golden-pollen-950: #241900;
+
+  /* Orange: laranja (avisos e contador do carrinho) */
+  --color-orange-50: #fff4e5;
+  --color-orange-100: #ffeacc;
+  --color-orange-200: #ffd599;
+  --color-orange-300: #ffbf66;
+  --color-orange-400: #ffaa33;
+  --color-orange-500: #ff9500;
+  --color-orange-600: #cc7700;
+  --color-orange-700: #995900;
+  --color-orange-800: #663c00;
+  --color-orange-900: #331e00;
+  --color-orange-950: #241500;
+}
+
+/* Animações do navbar */
+@theme {
+  --animate-borda: borda 3.5s linear infinite;
+  --animate-sobe: sobe 0.45s ease-out;
+  --animate-pop: pop 0.35s ease-out;
+
+  @keyframes borda {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes sobe {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(0.4);
+    }
+    60% {
+      transform: scale(1.25);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Degradê da borda da busca: o padrão se repete duas vezes, para o movimento não "pular" */
+.busca-borda {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-golden-pollen-500),
+    var(--color-orange-500),
+    var(--color-golden-pollen-500),
+    var(--color-orange-500),
+    var(--color-golden-pollen-500)
+  );
+  background-size: 200% 100%;
+}
+
+/* Busca do celular: abre revelando da direita para a esquerda, a partir da lupa */
+@theme {
+  --animate-abre: abre 0.35s ease-out;
+
+  @keyframes abre {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+
+/* Tipografia e tokens semânticos (apontam para a paleta acima, sem cores novas) */
+@theme {
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta editorial da Home: areia quente, carvão, oliva e âmbar */
+  --color-areia: #efe8da;
+  --color-areia-escura: #e2d8c4;
+  --color-osso: #f9f6ef;
+  --color-carvao: #1d1a16;
+  --color-oliva: #343b1c;
+  --color-oliva-claro: #5c6536;
+  --color-ambar: #d58a12;
+  --color-ambar-claro: #e8a63a;
+
+  --color-fundo: var(--color-areia);
+  --color-superficie: var(--color-osso);
+  --color-texto: var(--color-carvao);
+  --color-texto-suave: var(--color-carbon-black-600);
+  --color-borda: var(--color-carbon-black-300);
+  --color-destaque: var(--color-orange-500);
+  --color-aviso: var(--color-orange-700);
+  --color-foco: var(--color-ghost-white-700);
+
+  --animate-revelar: revelar 0.6s ease-out both;
+  @keyframes revelar {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-fundo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+}
+
+/* Calendário do agendamento, nas cores da marca */
+.rdp-root {
+  --rdp-accent-color: var(--color-carbon-black-950);
+  --rdp-accent-background-color: var(--color-orange-200);
+  --rdp-today-color: var(--color-ghost-white-700);
+  --rdp-day-height: 2.75rem;
+  --rdp-day-width: 2.75rem;
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 380px) {
+  .rdp-root {
+    --rdp-day-height: 2.3rem;
+    --rdp-day-width: 2.3rem;
+  }
+}
